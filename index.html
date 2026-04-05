@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do you love me? ❤️</title>
+<style>
+    /* Mobile optimized body */
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background: #ffe6f0;
+        margin: 0;
+        height: 100vh;
+        overflow: hidden; /* button screen se bahar na jaaye */
+        position: relative;
+    }
+
+    h1 {
+        color: #ff3366;
+        margin-top: 50px;
+        font-size: 6vw; /* mobile-friendly font */
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 5vw; /* mobile-friendly button */
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        position: absolute;
+        transition: all 0.2s;
+        min-width: 80px;
+        min-height: 40px;
+    }
+
+    #yes {
+        background: #00cc66;
+        left: 35%; /* mobile-friendly positions */
+        top: 60%;
+    }
+
+    #no {
+        background: #ff3333;
+        left: 55%;
+        top: 60%;
+    }
+
+    /* For larger screens (optional hide desktop) */
+    @media only screen and (min-width: 601px) {
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        h1 {
+            font-size: 3vw;
+        }
+        button {
+            display: none; /* buttons hide on desktop */
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Do you love me? ❤️</h1>
+
+<button id="yes" onclick="yesClicked()">YES</button>
+<button id="no" onmouseover="moveButton()">NO</button>
+
+<script>
+// Yes button click
+function yesClicked() {
+    document.body.innerHTML = "<h1>Yayyy ❤️ I love you too 😘</h1>";
+}
+
+// No button random move (mobile screen ke andar)
+function moveButton() {
+    let btn = document.getElementById("no");
+
+    let maxX = window.innerWidth - btn.offsetWidth - 10; 
+    let maxY = window.innerHeight - btn.offsetHeight - 10;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
